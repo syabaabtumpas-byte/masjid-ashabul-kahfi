@@ -383,34 +383,65 @@
 }
 
 .tv-bottom--media {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr);
   gap: clamp(0.55rem, 0.95vw, 0.95rem);
 }
 
-.tv-bottom--media .tv-card:not(.tv-media) {
+.tv-bottom--poster.tv-bottom--qris {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr) minmax(0, 0.8fr);
+}
+
+.tv-bottom--poster:not(.tv-bottom--qris) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+}
+
+.tv-bottom--qris:not(.tv-bottom--poster) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.85fr);
+}
+
+.tv-bottom--media .tv-card {
   padding-left: clamp(0.65rem, 1vw, 1rem);
   padding-right: clamp(0.65rem, 1vw, 1rem);
 }
 
-.tv-media {
-  padding-left: clamp(0.6rem, 0.95vw, 1rem);
-  padding-right: clamp(0.6rem, 0.95vw, 1rem);
-}
-
-.tv-media__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  gap: clamp(0.45rem, 0.7vw, 0.75rem);
+.tv-kajian {
+  display: flex;
   flex: 1;
+  gap: clamp(0.5rem, 0.85vw, 0.9rem);
   min-height: 0;
 }
 
-.tv-media__tile {
+.tv-kajian__body {
   display: flex;
   flex-direction: column;
-  gap: clamp(0.22rem, 0.45vh, 0.4rem);
+  flex: 1;
   min-width: 0;
   min-height: 0;
+}
+
+.tv-kajian__poster {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.2rem, 0.4vh, 0.35rem);
+  flex: none;
+  width: clamp(76px, 9vw, 150px);
+  min-height: 0;
+  margin: 0;
+}
+
+.tv-kajian__poster figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  flex: none;
+  font-size: clamp(0.5rem, 0.6vw, 0.7rem);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.tv-kajian__poster figcaption svg {
+  flex: none;
+  color: var(--gold-300);
 }
 
 .tv-media__frame {
@@ -437,22 +468,14 @@
   background: #fff;
 }
 
-.tv-media__tile > span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
+.tv-qris__caption {
   flex: none;
-  font-size: clamp(0.56rem, 0.68vw, 0.8rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  margin-top: clamp(0.2rem, 0.45vh, 0.4rem);
+  font-size: clamp(0.52rem, 0.64vw, 0.74rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
   text-align: center;
-  color: rgba(255, 255, 255, 0.84);
-}
-
-.tv-media__tile > span svg {
-  flex: none;
-  color: var(--gold-300);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .tv-media__caption-text {
@@ -946,6 +969,16 @@
   .tv-media__frame {
     flex: none;
     height: clamp(170px, 42vw, 260px);
+  }
+
+  .tv-kajian__poster {
+    width: clamp(110px, 34vw, 180px);
+  }
+
+  .tv-kajian__poster .tv-media__frame {
+    flex: 1;
+    height: auto;
+    min-height: 170px;
   }
 
   .tv-news li strong {

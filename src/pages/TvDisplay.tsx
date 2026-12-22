@@ -82,11 +82,13 @@ export default function TvDisplay() {
   const news = sortAnnouncements(announcements).slice(0, 2);
   const clock = formatDateID(now, { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: tz });
   const runningText = settings.runningText || `Selamat datang di ${settings.mosqueName}`;
+  const featuredTaalim = posterOccurrence || nextTaalim;
   const posterSource = posterOccurrence?.item.posterUrl || settings.kajianPosterUrl;
   const posterUrl = posterSource ? assetUrl(posterSource) : '';
-  const posterCaption = posterOccurrence ? `Pamflet: ${posterOccurrence.item.title}` : 'Pamflet Kajian';
   const qrisUrl = settings.qrisImageUrl ? assetUrl(settings.qrisImageUrl) : '';
-  const hasMedia = Boolean(posterUrl || qrisUrl);
+  const hasPoster = Boolean(posterUrl);
+  const hasQris = Boolean(qrisUrl);
+  const hasMedia = hasPoster || hasQris;
 
   return (
     <div className="tv">
@@ -151,7 +153,7 @@ export default function TvDisplay() {
             })}
           </div>
 
-          <div className={cn('tv-bottom', hasMedia && 'tv-bottom--media')}>
+          <div className={cn('tv-bottom', hasMedia && 'tv-bottom--media', hasPoster && 'tv-bottom--poster', hasQris && 'tv-bottom--qris')}>
             <article className="tv-card tv-card--jumat">
               <span className="tv-card__label"><UserRound size={15} /> KHUTBAH JUMAT MENDATANG</span>
               {nextKhutbah ? (
@@ -171,46 +173,44 @@ export default function TvDisplay() {
               )}
             </article>
 
-            <article className="tv-card">
+            <article className={cn('tv-card', hasPoster && 'tv-kajian--poster')}>
               <span className="tv-card__label"><BookOpen size={15} /> KAJIAN TERDEKAT</span>
-              {nextTaalim ? (
-                <>
-                  <div className="tv-jumat__row">
-                    <strong>{nextTaalim.item.title}</strong>
-                    <span>{taalimDayLabel(nextTaalim, now)} • {nextTaalim.item.startTime} {tzLabel}</span>
-                  </div>
-                  <p>{nextTaalim.item.topic || nextTaalim.item.description}</p>
-                  <small><UserRound size={12} /> {nextTaalim.item.ustadz} &nbsp;•&nbsp; <MapPin size={12} /> {nextTaalim.item.location}</small>
-                </>
-              ) : (
-                <p>Belum ada jadwal kajian rutin.</p>
-              )}
-            </article>
-
-            {hasMedia && (
-              <article className="tv-card tv-media">
-                <span className="tv-card__label"><ImageIcon size={15} /> PAMFLET &amp; QRIS</span>
-                <div className="tv-media__grid">
-                  {posterUrl && (
-                    <div className="tv-media__tile">
-                      <div className="tv-media__frame">
-                        <img src={posterUrl} alt={`${posterCaption} ${settings.mosqueName}`} />
+              <div className="tv-kajian">
+                <div className="tv-kajian__body">
+                  {featuredTaalim ? (
+                    <>
+                      <div className="tv-jumat__row">
+                        <strong>{featuredTaalim.item.title}</strong>
+                        <span>{taalimDayLabel(featuredTaalim, now)} • {featuredTaalim.item.startTime} {tzLabel}</span>
                       </div>
-                      <span title={posterCaption}>
-                        <ImageIcon size={12} />
-                        <span className="tv-media__caption-text">{posterCaption}</span>
-                      </span>
-                    </div>
-                  )}
-                  {qrisUrl && (
-                    <div className="tv-media__tile">
-                      <div className="tv-media__frame tv-media__frame--qris">
-                        <img src={qrisUrl} alt={`QRIS ${settings.mosqueName}`} />
-                      </div>
-                      <span><QrCode size={12} /> QRIS Masjid</span>
-                    </div>
+                      <p>{featuredTaalim.item.topic || featuredTaalim.item.description}</p>
+                      <small><UserRound size={12} /> {featuredTaalim.item.ustadz} &nbsp;•&nbsp; <MapPin size={12} /> {featuredTaalim.item.location}</small>
+                    </>
+                  ) : (
+                    <p>Belum ada jadwal kajian rutin.</p>
                   )}
                 </div>
+                {posterUrl && (
+                  <figure className="tv-kajian__poster">
+                    <div className="tv-media__frame">
+                      <img src={posterUrl} alt={`Pamflet kajian ${featuredTaalim?.item.title || settings.mosqueName}`} />
+                    </div>
+                    <figcaption title="Pamflet kajian">
+                      <ImageIcon size={12} />
+                      <span className="tv-media__caption-text">Pamflet kajian</span>
+                    </figcaption>
+                  </figure>
+                )}
+              </div>
+            </article>
+
+            {hasQris && (
+              <article className="tv-card tv-qris">
+                <span className="tv-card__label"><QrCode size={15} /> QRIS MASJID</span>
+                <div className="tv-media__frame tv-media__frame--qris">
+                  <img src={qrisUrl} alt={`QRIS ${settings.mosqueName}`} />
+                </div>
+                <span className="tv-qris__caption">Scan untuk berdonasi</span>
               </article>
             )}
           </div>
