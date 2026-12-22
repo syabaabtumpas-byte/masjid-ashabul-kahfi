@@ -70,17 +70,17 @@
 }
 
 .tv__brand .brand-mark {
-  width: clamp(44px, 3.8vw, 68px);
-  height: clamp(44px, 3.8vw, 68px);
+  width: clamp(48px, 4.2vw, 76px);
+  height: clamp(48px, 4.2vw, 76px);
   border-radius: clamp(13px, 1.2vw, 20px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .tv__brand .brand-mark.brand-mark--wide {
   width: auto;
-  height: clamp(46px, 4.4vw, 80px);
-  padding: clamp(3px, 0.35vw, 6px) clamp(7px, 0.9vw, 14px);
-  border-radius: clamp(10px, 1vw, 18px);
+  height: clamp(54px, 5.4vw, 96px);
+  padding: clamp(4px, 0.4vw, 7px) clamp(9px, 1.05vw, 16px);
+  border-radius: clamp(12px, 1.15vw, 20px);
   background: #fff;
 }
 
@@ -90,14 +90,14 @@
 
 .tv__brand:has(.brand-mark--wide) span {
   margin-top: 0;
-  font-size: clamp(0.72rem, 0.95vw, 1.05rem);
+  font-size: clamp(0.78rem, 1.02vw, 1.12rem);
 }
 
 .tv__brand strong {
   display: block;
   overflow: hidden;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.85vw, 2rem);
+  font-size: clamp(1.35rem, 2.25vw, 2.5rem);
   font-weight: 700;
   line-height: 1.15;
   white-space: nowrap;
