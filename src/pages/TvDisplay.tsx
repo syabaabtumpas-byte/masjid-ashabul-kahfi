@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  BellRing, BookOpen, CloudSun, Home, MapPin, Maximize2, Megaphone, Moon, Sun, Sunrise, Sunset,
-  TrendingDown, TrendingUp, UserRound, Wallet,
+  BellRing, BookOpen, CloudSun, Home, Image as ImageIcon, MapPin, Maximize2, Megaphone, Moon, QrCode,
+  Sun, Sunrise, Sunset, TrendingDown, TrendingUp, UserRound, Wallet,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useNow } from '../lib/hooks';
+import { assetUrl } from '../lib/url';
 import {
   TZ_LABEL, formatCountdown, getNextPrayer, hijriDate,
 } from '../lib/prayerTimes';
@@ -79,6 +80,9 @@ export default function TvDisplay() {
   const news = sortAnnouncements(announcements).slice(0, 2);
   const clock = formatDateID(now, { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: tz });
   const runningText = settings.runningText || `Selamat datang di ${settings.mosqueName}`;
+  const posterUrl = settings.kajianPosterUrl ? assetUrl(settings.kajianPosterUrl) : '';
+  const qrisUrl = settings.qrisImageUrl ? assetUrl(settings.qrisImageUrl) : '';
+  const hasMedia = Boolean(posterUrl || qrisUrl);
 
   return (
     <div className="tv">
@@ -143,7 +147,7 @@ export default function TvDisplay() {
             })}
           </div>
 
-          <div className="tv-bottom">
+          <div className={cn('tv-bottom', hasMedia && 'tv-bottom--media')}>
             <article className="tv-card tv-card--jumat">
               <span className="tv-card__label"><UserRound size={15} /> KHUTBAH JUMAT MENDATANG</span>
               {nextKhutbah ? (
@@ -178,6 +182,30 @@ export default function TvDisplay() {
                 <p>Belum ada jadwal kajian rutin.</p>
               )}
             </article>
+
+            {hasMedia && (
+              <article className="tv-card tv-media">
+                <span className="tv-card__label"><ImageIcon size={15} /> PAMFLET &amp; QRIS</span>
+                <div className="tv-media__grid">
+                  {posterUrl && (
+                    <div className="tv-media__tile">
+                      <div className="tv-media__frame">
+                        <img src={posterUrl} alt={`Pamflet kajian ${settings.mosqueName}`} />
+                      </div>
+                      <span><ImageIcon size={12} /> Pamflet Kajian</span>
+                    </div>
+                  )}
+                  {qrisUrl && (
+                    <div className="tv-media__tile">
+                      <div className="tv-media__frame tv-media__frame--qris">
+                        <img src={qrisUrl} alt={`QRIS ${settings.mosqueName}`} />
+                      </div>
+                      <span><QrCode size={12} /> QRIS Masjid</span>
+                    </div>
+                  )}
+                </div>
+              </article>
+            )}
           </div>
         </section>
 
