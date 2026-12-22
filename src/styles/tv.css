@@ -199,17 +199,18 @@
   align-items: center;
   gap: clamp(0.8rem, 1.6vw, 1.6rem);
   padding: clamp(1rem, 2.1vh, 1.8rem) clamp(1.1rem, 2vw, 2rem);
-  border: 1px solid rgba(248, 210, 117, 0.34);
+  border: 1px solid rgba(248, 210, 117, 0.55);
   border-radius: clamp(16px, 1.6vw, 26px);
   background:
-    radial-gradient(560px 280px at 100% 0%, rgba(248, 210, 117, 0.14), transparent 66%),
-    linear-gradient(120deg, #0b2a61 0%, #071d4b 45%, #051638 100%);
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    radial-gradient(560px 280px at 100% 0%, rgba(217, 154, 22, 0.14), transparent 64%),
+    linear-gradient(135deg, #ffffff 0%, #f8fafe 55%, #edf2fb 100%);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 #ffffff;
+  color: #071f4f;
 }
 
 .tv-next__pattern {
-  color: var(--gold-300);
-  opacity: 0.014;
+  color: var(--green-800);
+  opacity: 0.018;
   filter: blur(1px);
 }
 
@@ -227,31 +228,37 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.28rem 0.62rem;
-  border: 1px solid rgba(248, 210, 117, 0.24);
+  border: 1px solid rgba(184, 127, 18, 0.35);
   border-radius: 999px;
-  background: rgba(217, 154, 22, 0.12);
+  background: rgba(217, 154, 22, 0.15);
   font-size: clamp(0.5rem, 0.64vw, 0.78rem);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--gold-300);
+  color: #8a5a0b;
+}
+
+.tv-next__eyebrow svg {
+  color: var(--gold-600);
 }
 
 .tv-next__copy h1 {
-  margin: 0.3rem 0;
+  margin: 0.35rem 0 0.2rem;
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.2vw, 4.8rem);
-  font-weight: 600;
+  font-size: clamp(2.1rem, 4.3vw, 4.9rem);
+  font-weight: 700;
   line-height: 1.02;
-  letter-spacing: -0.01em;
-  color: #fffdf8;
+  letter-spacing: -0.015em;
+  color: #061a45;
 }
 
 .tv-next__copy p {
-  font-size: clamp(0.66rem, 0.82vw, 0.95rem);
+  font-size: clamp(0.68rem, 0.86vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
   text-transform: capitalize;
-  color: rgba(255, 255, 255, 0.65);
+  color: #5d6d8c;
 }
 
 .tv-next__count {
@@ -263,47 +270,46 @@
 .tv-next__count div {
   min-width: clamp(56px, 5.2vw, 104px);
   padding: clamp(0.35rem, 0.9vh, 0.7rem) clamp(0.4rem, 0.8vw, 0.9rem);
-  border: 1px solid rgba(248, 210, 117, 0.28);
+  border: 1px solid rgba(12, 44, 102, 0.12);
   border-radius: clamp(10px, 1vw, 16px);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045));
+  background: linear-gradient(180deg, #ffffff, #f1f5fd);
   text-align: center;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 20px rgba(0, 0, 0, 0.18);
-  backdrop-filter: blur(6px);
+  box-shadow: 0 12px 26px rgba(6, 23, 71, 0.12), inset 0 1px 0 #ffffff;
 }
 
 .tv-next__count strong {
   display: block;
-  font-size: clamp(1.9rem, 4.5vw, 5.1rem);
+  font-family: var(--font-tv-numeric);
+  font-size: clamp(1.8rem, 4.1vw, 4.6rem);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  color: #fffdf8;
+  color: #071f4f;
 }
 
 .tv-next__count span {
   display: block;
-  margin-top: 0.3rem;
+  margin-top: 0.32rem;
   font-size: clamp(0.48rem, 0.58vw, 0.68rem);
-  font-weight: 700;
-  letter-spacing: 0.15em;
+  font-weight: 800;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold-300);
+  color: #9a6810;
 }
 
 .tv-next__count i {
   padding-top: clamp(0.55rem, 1.4vh, 1.1rem);
   font-style: normal;
   font-size: clamp(1.3rem, 2.5vw, 2.9rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
-  color: var(--gold-400);
-  opacity: 0.8;
+  color: var(--gold-500);
 }
 
 .tv-next__time {
   padding-left: clamp(0.6rem, 1.4vw, 1.4rem);
-  border-left: 1px solid rgba(248, 210, 117, 0.22);
+  border-left: 1px solid rgba(12, 44, 102, 0.14);
   text-align: center;
 }
 
@@ -311,30 +317,33 @@
   display: block;
   font-size: clamp(0.5rem, 0.62vw, 0.72rem);
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: #7c8aa3;
 }
 
 .tv-next__time strong {
   display: block;
-  font-size: clamp(1.6rem, 3.1vw, 3.7rem);
+  font-family: var(--font-tv-numeric);
+  font-size: clamp(1.55rem, 2.95vw, 3.5rem);
   font-weight: 700;
   line-height: 1.12;
+  letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
-  color: var(--gold-300);
+  color: #061a45;
 }
 
 .tv-next__time span {
   display: inline-block;
-  margin-top: 0.25rem;
-  padding: 0.15rem 0.5rem;
+  margin-top: 0.3rem;
+  padding: 0.16rem 0.55rem;
+  border: 1px solid rgba(184, 127, 18, 0.3);
   border-radius: 999px;
-  background: rgba(217, 154, 22, 0.18);
+  background: rgba(217, 154, 22, 0.16);
   font-size: clamp(0.52rem, 0.64vw, 0.74rem);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.08em;
-  color: var(--gold-200);
+  color: #8a5a0b;
 }
 
 .tv-prayers {
