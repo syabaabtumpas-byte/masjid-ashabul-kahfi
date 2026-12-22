@@ -668,14 +668,14 @@
 
 .tv__right {
   display: grid;
-  grid-template-rows: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(0.65rem, 1.1vw, 1.1rem);
   min-width: 0;
   min-height: 0;
 }
 
 .tv__right--poster {
-  grid-template-rows: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  grid-template-rows: minmax(0, 0.86fr) minmax(0, 1.14fr);
 }
 
 .tv-finance__balance {
@@ -744,13 +744,26 @@
   flex: 1;
   height: auto;
   min-height: clamp(72px, 12vh, 140px);
-  gap: 0.4rem;
+  justify-content: center;
+  gap: clamp(1.4rem, 4.5vw, 4rem);
+}
+
+.tv-finance .fin-chart__col {
+  flex: 1;
+  max-width: clamp(110px, 9.5vw, 170px);
 }
 
 .tv-finance .fin-chart__bars {
-  padding-top: 0.1rem;
+  gap: clamp(6px, 0.75vw, 12px);
+  padding: 0.1rem 0.35rem 0;
   border-bottom-color: rgba(255, 255, 255, 0.15);
   background-image: none;
+}
+
+.tv-finance .fin-chart__bar {
+  max-width: clamp(18px, 1.9vw, 30px);
+  min-width: 9px;
+  border-radius: 8px 8px 4px 4px;
 }
 
 .tv-finance .fin-chart__bar--income {

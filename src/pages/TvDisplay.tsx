@@ -221,7 +221,7 @@ export default function TvDisplay() {
                 <strong>{formatCompactRupiah(finance.totalExpense)}</strong>
               </div>
             </div>
-            <FinanceChart monthly={finance.monthly} compact />
+            <FinanceChart monthly={finance.monthly.slice(-2)} compact />
           </article>
 
           <article className={cn('tv-card', hasPoster && 'tv-kajian--poster')}>
