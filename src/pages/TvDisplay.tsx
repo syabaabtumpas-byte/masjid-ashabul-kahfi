@@ -235,7 +235,10 @@ export default function TvDisplay() {
                       <span>{taalimDayLabel(featuredTaalim, now)} • {featuredTaalim.item.startTime} {tzLabel}</span>
                     </div>
                     <p>{featuredTaalim.item.topic || featuredTaalim.item.description}</p>
-                    <small><UserRound size={12} /> {featuredTaalim.item.ustadz} &nbsp;•&nbsp; <MapPin size={12} /> {featuredTaalim.item.location}</small>
+                    <small>
+                      <span><UserRound size={12} /> {featuredTaalim.item.ustadz}</span>
+                      <span><MapPin size={12} /> {featuredTaalim.item.location}</span>
+                    </small>
                   </>
                 ) : (
                   <p>Belum ada jadwal kajian rutin.</p>
