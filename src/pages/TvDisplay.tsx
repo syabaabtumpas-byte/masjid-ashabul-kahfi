@@ -1,0 +1,243 @@
+import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  BellRing, BookOpen, CloudSun, Home, MapPin, Maximize2, Megaphone, Moon, Sun, Sunrise, Sunset,
+  TrendingDown, TrendingUp, UserRound, Wallet,
+} from 'lucide-react';
+import { useApp } from '../context/AppContext';
+import { useNow } from '../lib/hooks';
+import {
+  TZ_LABEL, formatCountdown, getNextPrayer, hijriDate,
+} from '../lib/prayerTimes';
+import {
+  cn, formatCompactRupiah, formatDateID, formatDateShort, formatRupiah, getFinanceSummary,
+  getUpcomingKhutbah, getUpcomingTaalim, relativeDayLabel, sortAnnouncements, taalimDayLabel,
+} from '../lib/format';
+import { BrandMark } from '../components/Brand';
+import { GeometricPattern } from '../components/Ornaments';
+import { FinanceChart } from '../components/FinanceChart';
+
+const PRAYER_ICONS = { subuh: Sunrise, dzuhur: Sun, ashar: CloudSun, maghrib: Sunset, isya: Moon };
+
+export default function TvDisplay() {
+  const { state, error, refresh, loading } = useApp();
+  const now = useNow(1000);
+
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) {
+      void document.exitFullscreen();
+    } else {
+      void document.documentElement.requestFullscreen?.().catch(() => undefined);
+    }
+  };
+
+  useEffect(() => {
+    document.title = state ? `${state.settings.mosqueName} — Layar TV Masjid` : 'Layar TV Masjid';
+    return () => { document.title = 'Portal Masjid'; };
+  }, [state]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() === 'f' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        toggleFullscreen();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  if (loading && !state) {
+    return (
+      <div className="tv-state">
+        <div className="screen-state__spinner" />
+        <p>Menyiapkan layar informasi masjid…</p>
+      </div>
+    );
+  }
+
+  if (!state) {
+    return (
+      <div className="tv-state">
+        <Megaphone size={34} />
+        <h1>Layar TV belum dapat dimuat</h1>
+        <p>{error || 'Periksa koneksi ke server aplikasi.'}</p>
+        <button className="btn btn--gold" onClick={() => void refresh()}>Coba Lagi</button>
+      </div>
+    );
+  }
+
+  const { settings, finances, taalim, khutbah, announcements } = state;
+  const tz = settings.timezone;
+  const tzLabel = TZ_LABEL[tz] || 'WITA';
+  const data = getNextPrayer(settings, now);
+  const countdown = formatCountdown(data.next.timestamp - now.getTime());
+  const nextKey = data.next.isTomorrow ? '' : data.next.name;
+  const hijri = hijriDate(now, tz, settings.hijriOffsetDays || 0);
+  const finance = getFinanceSummary(state, now);
+  const nextKhutbah = getUpcomingKhutbah(khutbah, now)[0];
+  const nextTaalim = getUpcomingTaalim(taalim, now)[0];
+  const news = sortAnnouncements(announcements).slice(0, 2);
+  const clock = formatDateID(now, { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: tz });
+  const runningText = settings.runningText || `Selamat datang di ${settings.mosqueName}`;
+
+  return (
+    <div className="tv">
+      <GeometricPattern className="tv__pattern" />
+      <div className="tv__glow" aria-hidden="true" />
+
+      <header className="tv__header">
+        <div className="tv__brand">
+          <BrandMark settings={settings} size="lg" />
+          <div>
+            <strong>{settings.mosqueName}</strong>
+            <span><MapPin size={13} /> {settings.city} • {settings.province}</span>
+          </div>
+        </div>
+        <div className="tv__date">
+          <strong>{formatDateID(now, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: tz })}</strong>
+          {hijri && <span>{hijri}</span>}
+        </div>
+        <div className="tv__clock">
+          <strong>{clock}</strong>
+          <span><i className="live-dot" /> TAYANG LANGSUNG</span>
+        </div>
+      </header>
+
+      <main className="tv__body">
+        <section className="tv__left">
+          <div className="tv-next">
+            <GeometricPattern className="tv-next__pattern" />
+            <div className="tv-next__copy">
+              <span className="tv-next__eyebrow">
+                <BellRing size={16} /> {data.next.isTomorrow ? 'BESOK, WAKTU BERIKUTNYA' : 'MENUJU WAKTU SHOLAT'}
+              </span>
+              <h1>{data.next.label}</h1>
+              <p>
+                {formatDateID(new Date(data.next.timestamp), { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz })}
+              </p>
+            </div>
+            <div className="tv-next__count" aria-label={`${countdown.hours} jam ${countdown.minutes} menit ${countdown.seconds} detik`}>
+              <div><strong>{countdown.hours}</strong><span>Jam</span></div>
+              <i>:</i>
+              <div><strong>{countdown.minutes}</strong><span>Menit</span></div>
+              <i>:</i>
+              <div><strong>{countdown.seconds}</strong><span>Detik</span></div>
+            </div>
+            <div className="tv-next__time">
+              <small>Pukul</small>
+              <strong>{data.next.time}</strong>
+              <span>{tzLabel}</span>
+            </div>
+          </div>
+
+          <div className="tv-prayers">
+            {data.today.map((item) => {
+              const Icon = PRAYER_ICONS[item.name];
+              return (
+                <div key={item.name} className={cn('tv-prayer', item.name === nextKey && 'is-next', data.current?.name === item.name && item.name !== nextKey && 'is-current')}>
+                  <Icon size={22} />
+                  <span>{item.label}</span>
+                  <strong>{item.time}</strong>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="tv-bottom">
+            <article className="tv-card tv-card--jumat">
+              <span className="tv-card__label"><UserRound size={15} /> KHUTBAH JUMAT MENDATANG</span>
+              {nextKhutbah ? (
+                <>
+                  <div className="tv-jumat__row">
+                    <strong>{nextKhutbah.khatib}</strong>
+                    <span>{relativeDayLabel(nextKhutbah.date, now)} • {formatDateShort(nextKhutbah.date)}</span>
+                  </div>
+                  <p>“{nextKhutbah.theme}”</p>
+                  <div className="tv-jumat__details">
+                    <div><small>Imam</small><strong>{nextKhutbah.imam || '—'}</strong></div>
+                    <div><small>Muadzin</small><strong>{nextKhutbah.muadzin || '—'}</strong></div>
+                  </div>
+                </>
+              ) : (
+                <p>Jadwal khutbah Jumat akan segera diumumkan.</p>
+              )}
+            </article>
+
+            <article className="tv-card">
+              <span className="tv-card__label"><BookOpen size={15} /> KAJIAN TERDEKAT</span>
+              {nextTaalim ? (
+                <>
+                  <div className="tv-jumat__row">
+                    <strong>{nextTaalim.item.title}</strong>
+                    <span>{taalimDayLabel(nextTaalim, now)} • {nextTaalim.item.startTime} {tzLabel}</span>
+                  </div>
+                  <p>{nextTaalim.item.topic || nextTaalim.item.description}</p>
+                  <small><UserRound size={12} /> {nextTaalim.item.ustadz} &nbsp;•&nbsp; <MapPin size={12} /> {nextTaalim.item.location}</small>
+                </>
+              ) : (
+                <p>Belum ada jadwal kajian rutin.</p>
+              )}
+            </article>
+          </div>
+        </section>
+
+        <aside className="tv__right">
+          <article className="tv-card tv-finance">
+            <div className="tv-card__label tv-card__label--between">
+              <span><Wallet size={15} /> KAS MASJID</span>
+              <small>Diperbarui {formatDateID(state.updatedAt, { day: 'numeric', month: 'short', year: 'numeric' })}</small>
+            </div>
+            <strong className="tv-finance__balance">{formatRupiah(finance.balance)}</strong>
+            <div className="tv-finance__stats">
+              <div>
+                <span><TrendingUp size={14} /> Pemasukan</span>
+                <strong>{formatCompactRupiah(finance.totalIncome)}</strong>
+              </div>
+              <div>
+                <span><TrendingDown size={14} /> Pengeluaran</span>
+                <strong>{formatCompactRupiah(finance.totalExpense)}</strong>
+              </div>
+            </div>
+            <FinanceChart monthly={finance.monthly} compact />
+          </article>
+
+          <article className="tv-card tv-news">
+            <span className="tv-card__label"><Megaphone size={15} /> KABAR MASJID</span>
+            {news.length > 0 ? (
+              <ul>
+                {news.map((item) => (
+                  <li key={item.id}>
+                    <div>
+                      <span className="tv-news__cat">{item.category || 'Informasi'}</span>
+                      {item.important && <span className="tv-news__important">PENTING</span>}
+                      <small>{formatDateShort(item.date)}</small>
+                    </div>
+                    <strong>{item.title}</strong>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>Belum ada kabar terbaru dari pengurus masjid.</p>
+            )}
+          </article>
+        </aside>
+      </main>
+
+      <footer className="tv__ticker">
+        <span className="tv__ticker-label"><Megaphone size={16} /> INFO MASJID</span>
+        <div className="tv__ticker-viewport">
+          <div className="tv__ticker-track">
+            <span>{runningText}</span>
+            <span aria-hidden="true">{runningText}</span>
+          </div>
+        </div>
+        <div className="tv__actions">
+          <button type="button" onClick={toggleFullscreen} title="Layar penuh (F)">
+            <Maximize2 size={15} /> Layar Penuh
+          </button>
+          <Link to="/" title="Kembali ke portal"><Home size={15} /></Link>
+        </div>
+      </footer>
+    </div>
+  );
+}

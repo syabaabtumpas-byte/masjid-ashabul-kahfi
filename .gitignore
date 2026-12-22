@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/db.json
+data/uploads/
+.env
+.env.*
+.wrangler/
+*.log
+.DS_Store
+
+worker/dist/
+dist-gh-test/

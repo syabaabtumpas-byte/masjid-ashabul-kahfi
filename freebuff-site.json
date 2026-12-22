@@ -1,0 +1,13 @@
+{
+  "entrypoint": "index.js",
+  "compatibilityDate": "2025-05-05",
+  "modules": [
+    {
+      "name": "index.js",
+      "type": "esm",
+      "path": "worker/dist/index.js"
+    }
+  ],
+  "assetsDirectory": "dist",
+  "spa": true
+}
