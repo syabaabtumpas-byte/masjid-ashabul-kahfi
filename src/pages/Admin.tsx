@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom';
 import {
   AlertCircle, ArrowLeft, ArrowRight, BookOpen, Building2, CheckCircle2, Clock3, ExternalLink, Eye, EyeOff,
-  Image as ImageIcon, LayoutDashboard, LockKeyhole, LogIn, LogOut, Megaphone, Mic2, ShieldCheck, Wallet,
+  LayoutDashboard, LockKeyhole, LogIn, LogOut, Megaphone, Mic2, QrCode, ShieldCheck, Wallet,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { changeAdminPin, loginAdmin, saveState, tokenStore } from '../lib/api';
@@ -23,7 +23,7 @@ const TABS: Array<{ id: AdminTabId; label: string; icon: typeof Wallet; group: s
   { id: 'taalim', label: "Ta'lim & Kajian", icon: BookOpen, group: 'Konten Masjid' },
   { id: 'khutbah', label: 'Khutbah Jumat', icon: Mic2, group: 'Konten Masjid' },
   { id: 'pengumuman', label: 'Pengumuman', icon: Megaphone, group: 'Konten Masjid' },
-  { id: 'media', label: 'Pamflet & QRIS', icon: ImageIcon, group: 'Konten Masjid' },
+  { id: 'media', label: 'QRIS Masjid', icon: QrCode, group: 'Konten Masjid' },
   { id: 'identitas', label: 'Identitas Masjid', icon: Building2, group: 'Pengaturan' },
   { id: 'jadwal', label: 'Jadwal Sholat', icon: Clock3, group: 'Pengaturan' },
   { id: 'keamanan', label: 'Keamanan', icon: ShieldCheck, group: 'Pengaturan' },

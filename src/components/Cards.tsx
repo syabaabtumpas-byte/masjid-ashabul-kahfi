@@ -1,7 +1,8 @@
-import { CalendarDays, Clock3, MapPin, UserRound } from 'lucide-react';
+import { CalendarDays, Clock3, Image as ImageIcon, MapPin, UserRound } from 'lucide-react';
 import type { Announcement, KhutbahSchedule } from '../types';
 import { useApp } from '../context/AppContext';
 import { TZ_LABEL } from '../lib/prayerTimes';
+import { assetUrl } from '../lib/url';
 import {
   cn,
   formatDateID,
@@ -23,29 +24,44 @@ export function TaalimCard({
   const { state } = useApp();
   const tzLabel = TZ_LABEL[state?.settings.timezone || 'Asia/Makassar'] || 'WITA';
   const item = occ.item;
+  const posterUrl = item.posterUrl ? assetUrl(item.posterUrl) : '';
   return (
-    <article className={cn('taalim-card', highlight && 'taalim-card--next')}>
-      <div className="taalim-card__top">
-        <span className="taalim-card__when">
-          <CalendarDays size={14} /> {taalimDayLabel(occ, now)}
-        </span>
-        {occ.ongoing ? (
-          <span className="badge badge--live">Sedang berlangsung</span>
-        ) : highlight ? (
-          <span className="badge badge--gold">Kajian berikutnya</span>
-        ) : (
-          <span className="badge badge--soft">{item.frequency}</span>
-        )}
-      </div>
-      <div className="taalim-card__time">
-        <Clock3 size={16} /> {item.startTime} – {item.endTime} {tzLabel}
-      </div>
-      <h3>{item.title}</h3>
-      {item.topic && <p className="taalim-card__topic">{item.topic}</p>}
-      {item.description && <p className="taalim-card__desc">{item.description}</p>}
-      <div className="taalim-card__meta">
-        <span><UserRound size={15} /> {item.ustadz}</span>
-        <span><MapPin size={15} /> {item.location}</span>
+    <article className={cn('taalim-card', highlight && 'taalim-card--next', posterUrl && 'taalim-card--with-poster')}>
+      {posterUrl && (
+        <a
+          className="taalim-card__poster"
+          href={posterUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Buka pamflet ${item.title}`}
+        >
+          <img src={posterUrl} alt={`Pamflet ${item.title}`} loading="lazy" />
+          <span className="taalim-card__poster-hint"><ImageIcon size={13} /> Lihat pamflet</span>
+        </a>
+      )}
+      <div className="taalim-card__body">
+        <div className="taalim-card__top">
+          <span className="taalim-card__when">
+            <CalendarDays size={14} /> {taalimDayLabel(occ, now)}
+          </span>
+          {occ.ongoing ? (
+            <span className="badge badge--live">Sedang berlangsung</span>
+          ) : highlight ? (
+            <span className="badge badge--gold">Kajian berikutnya</span>
+          ) : (
+            <span className="badge badge--soft">{item.frequency}</span>
+          )}
+        </div>
+        <div className="taalim-card__time">
+          <Clock3 size={16} /> {item.startTime} – {item.endTime} {tzLabel}
+        </div>
+        <h3>{item.title}</h3>
+        {item.topic && <p className="taalim-card__topic">{item.topic}</p>}
+        {item.description && <p className="taalim-card__desc">{item.description}</p>}
+        <div className="taalim-card__meta">
+          <span><UserRound size={15} /> {item.ustadz}</span>
+          <span><MapPin size={15} /> {item.location}</span>
+        </div>
       </div>
     </article>
   );

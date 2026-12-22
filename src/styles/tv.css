@@ -455,6 +455,13 @@
   color: var(--gold-300);
 }
 
+.tv-media__caption-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .tv-card {
   display: flex;
   flex-direction: column;

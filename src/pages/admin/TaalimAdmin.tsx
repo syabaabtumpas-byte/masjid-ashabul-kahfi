@@ -1,8 +1,13 @@
-import { useState, type FormEvent } from 'react';
-import { CalendarDays, Clock3, MapPin, Pencil, Plus, Trash2, UserRound } from 'lucide-react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
+import {
+  CalendarDays, Clock3, Image as ImageIcon, LoaderCircle, MapPin, Pencil, Plus, Trash2, Upload, UserRound,
+} from 'lucide-react';
 import type { TaalimClass } from '../../types';
 import { DAY_NAMES, TZ_LABEL } from '../../lib/prayerTimes';
 import { cn, uid } from '../../lib/format';
+import { processImage } from '../../lib/image';
+import { assetUrl } from '../../lib/url';
+import { uploadImage } from '../../lib/api';
 import {
   AdminPageHead, ConfirmDialog, Field, Modal, type AdminTabProps,
 } from '../../components/admin';
@@ -17,6 +22,7 @@ interface TaalimForm {
   location: string;
   topic: string;
   description: string;
+  posterUrl: string;
   active: boolean;
 }
 
@@ -30,15 +36,17 @@ const emptyForm = (): TaalimForm => ({
   location: 'Ruang Utama Masjid',
   topic: '',
   description: '',
+  posterUrl: '',
   active: true,
 });
 
-export default function TaalimAdmin({ state, commit, saving }: AdminTabProps) {
+export default function TaalimAdmin({ state, token, commit, saving, notify }: AdminTabProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<TaalimClass | null>(null);
   const [form, setForm] = useState<TaalimForm>(emptyForm());
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [deleteTarget, setDeleteTarget] = useState<TaalimClass | null>(null);
+  const [posterBusy, setPosterBusy] = useState(false);
   const tzLabel = TZ_LABEL[state.settings.timezone] || 'WITA';
 
   const sorted = [...state.taalim].sort((a, b) => a.day - b.day || a.startTime.localeCompare(b.startTime));
@@ -62,10 +70,31 @@ export default function TaalimAdmin({ state, commit, saving }: AdminTabProps) {
       location: item.location,
       topic: item.topic,
       description: item.description,
+      posterUrl: item.posterUrl || '',
       active: item.active !== false,
     });
     setErrors({});
     setModalOpen(true);
+  };
+
+  const handlePosterUpload = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    setPosterBusy(true);
+    try {
+      const dataUrl = await processImage(
+        file,
+        { maxLength: 900_000, maxDim: 1400, preserveAlpha: false, quality: 0.86 },
+      );
+      const url = await uploadImage(token, dataUrl);
+      setForm((prev) => ({ ...prev, posterUrl: url }));
+      notify('success', 'Pamflet kajian terunggah. Klik Simpan untuk menyimpan jadwal.');
+    } catch (err) {
+      notify('error', err instanceof Error ? err.message : 'Pamflet gagal diunggah.');
+    } finally {
+      setPosterBusy(false);
+    }
   };
 
   const submit = async (event: FormEvent) => {
@@ -92,6 +121,7 @@ export default function TaalimAdmin({ state, commit, saving }: AdminTabProps) {
       location: form.location.trim(),
       topic: form.topic.trim(),
       description: form.description.trim(),
+      posterUrl: form.posterUrl.trim() || undefined,
       active: form.active,
     };
 
@@ -144,6 +174,9 @@ export default function TaalimAdmin({ state, commit, saving }: AdminTabProps) {
                 <span className={cn('badge', item.active === false ? 'badge--muted' : 'badge--live-soft')}>
                   {item.active === false ? 'Tidak aktif' : 'Aktif'}
                 </span>
+                {item.posterUrl && (
+                  <span className="badge badge--gold"><ImageIcon size={12} /> Ada pamflet</span>
+                )}
               </div>
               <p className="admin-item__topic">{item.topic || item.description || 'Belum ada topik.'}</p>
               <div className="admin-item__meta">
@@ -187,13 +220,13 @@ export default function TaalimAdmin({ state, commit, saving }: AdminTabProps) {
       <Modal
         open={modalOpen}
         title={editing ? 'Ubah Jadwal Kajian' : 'Tambah Jadwal Kajian'}
-        subtitle="Jadwal yang aktif akan tampil di halaman Ta'lim dan layar TV."
+        subtitle="Jadwal aktif dan pamfletnya tampil di halaman Ta'lim, beranda, dan layar TV."
         onClose={() => setModalOpen(false)}
         size="lg"
         footer={
           <>
             <button type="button" className="btn btn--outline" onClick={() => setModalOpen(false)}>Batal</button>
-            <button type="submit" form="taalim-form" className="btn btn--primary" disabled={saving}>
+            <button type="submit" form="taalim-form" className="btn btn--primary" disabled={saving || posterBusy}>
               {editing ? 'Simpan Perubahan' : 'Simpan Kajian'}
             </button>
           </>
@@ -237,6 +270,47 @@ export default function TaalimAdmin({ state, commit, saving }: AdminTabProps) {
           <Field label="Deskripsi Singkat" className="field--full">
             <textarea rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Tambahkan informasi singkat mengenai kajian ini." />
           </Field>
+
+          <div className="field field--full">
+            <span className="field__label">Pamflet Kajian (opsional)</span>
+            <div className="poster-upload">
+              <div className="poster-upload__preview">
+                {form.posterUrl ? (
+                  <img src={assetUrl(form.posterUrl)} alt={`Pratinjau pamflet ${form.title || 'kajian'}`} />
+                ) : (
+                  <span className="poster-upload__empty">
+                    <ImageIcon size={26} />
+                    Belum ada pamflet untuk kajian ini
+                  </span>
+                )}
+              </div>
+              <div className="poster-upload__actions">
+                <label className="btn btn--outline btn--sm">
+                  {posterBusy ? <LoaderCircle size={15} className="spin" /> : <Upload size={15} />}
+                  {posterBusy ? 'Mengunggah…' : form.posterUrl ? 'Ganti Pamflet' : 'Unggah Pamflet'}
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    onChange={(e) => void handlePosterUpload(e)}
+                    hidden
+                    disabled={posterBusy}
+                  />
+                </label>
+                {form.posterUrl && (
+                  <button
+                    type="button"
+                    className="btn btn--ghost btn--sm"
+                    onClick={() => setForm({ ...form, posterUrl: '' })}
+                    disabled={posterBusy}
+                  >
+                    <Trash2 size={15} /> Hapus Pamflet
+                  </button>
+                )}
+                <small>Pamflet tampil pada kartu jadwal ini di halaman Ta'lim, beranda, dan Mode TV. Format PNG, JPG, atau WEBP, maksimal 12 MB.</small>
+              </div>
+            </div>
+            <small className="field__hint">Kosongkan jika kajian ini belum memiliki pamflet.</small>
+          </div>
 
           <label className="check-field field--full">
             <input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} />

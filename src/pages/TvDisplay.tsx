@@ -76,11 +76,15 @@ export default function TvDisplay() {
   const hijri = hijriDate(now, tz, settings.hijriOffsetDays || 0);
   const finance = getFinanceSummary(state, now);
   const nextKhutbah = getUpcomingKhutbah(khutbah, now)[0];
-  const nextTaalim = getUpcomingTaalim(taalim, now)[0];
+  const upcomingTaalim = getUpcomingTaalim(taalim, now);
+  const nextTaalim = upcomingTaalim[0];
+  const posterOccurrence = upcomingTaalim.find((occ) => Boolean(occ.item.posterUrl)) || null;
   const news = sortAnnouncements(announcements).slice(0, 2);
   const clock = formatDateID(now, { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: tz });
   const runningText = settings.runningText || `Selamat datang di ${settings.mosqueName}`;
-  const posterUrl = settings.kajianPosterUrl ? assetUrl(settings.kajianPosterUrl) : '';
+  const posterSource = posterOccurrence?.item.posterUrl || settings.kajianPosterUrl;
+  const posterUrl = posterSource ? assetUrl(posterSource) : '';
+  const posterCaption = posterOccurrence ? `Pamflet: ${posterOccurrence.item.title}` : 'Pamflet Kajian';
   const qrisUrl = settings.qrisImageUrl ? assetUrl(settings.qrisImageUrl) : '';
   const hasMedia = Boolean(posterUrl || qrisUrl);
 
@@ -190,9 +194,12 @@ export default function TvDisplay() {
                   {posterUrl && (
                     <div className="tv-media__tile">
                       <div className="tv-media__frame">
-                        <img src={posterUrl} alt={`Pamflet kajian ${settings.mosqueName}`} />
+                        <img src={posterUrl} alt={`${posterCaption} ${settings.mosqueName}`} />
                       </div>
-                      <span><ImageIcon size={12} /> Pamflet Kajian</span>
+                      <span title={posterCaption}>
+                        <ImageIcon size={12} />
+                        <span className="tv-media__caption-text">{posterCaption}</span>
+                      </span>
                     </div>
                   )}
                   {qrisUrl && (

@@ -53,6 +53,7 @@ export interface TaalimClass {
   location: string;
   topic: string;
   description: string;
+  posterUrl?: string;
   active: boolean;
 }
 

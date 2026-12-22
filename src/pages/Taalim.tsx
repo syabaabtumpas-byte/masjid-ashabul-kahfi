@@ -17,6 +17,8 @@ export default function Taalim() {
   const active = taalim.filter((t) => t.active);
   const next = upcoming[0];
   const today = now.getDay();
+  const hasSchedulePoster = upcoming.some((o) => Boolean(o.item.posterUrl));
+  const legacyPoster = !hasSchedulePoster && settings.kajianPosterUrl ? settings.kajianPosterUrl : '';
 
   return (
     <>
@@ -68,18 +70,18 @@ export default function Taalim() {
         </div>
       </section>
 
-      {settings.kajianPosterUrl && (
+      {legacyPoster && (
         <section className="section section--poster">
           <div className="container">
             <div className="poster-feature">
               <a
                 className="poster-feature__media"
-                href={assetUrl(settings.kajianPosterUrl)}
+                href={assetUrl(legacyPoster)}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Buka pamflet kajian ukuran penuh"
               >
-                <img src={assetUrl(settings.kajianPosterUrl)} alt={`Pamflet kajian ${settings.mosqueName}`} loading="lazy" />
+                <img src={assetUrl(legacyPoster)} alt={`Pamflet kajian ${settings.mosqueName}`} loading="lazy" />
               </a>
               <div className="poster-feature__copy">
                 <span className="eyebrow">Pamflet Kajian</span>
@@ -90,7 +92,7 @@ export default function Taalim() {
                 </p>
                 <a
                   className="btn btn--gold btn--sm"
-                  href={assetUrl(settings.kajianPosterUrl)}
+                  href={assetUrl(legacyPoster)}
                   target="_blank"
                   rel="noreferrer"
                 >
