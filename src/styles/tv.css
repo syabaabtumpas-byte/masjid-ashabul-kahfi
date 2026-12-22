@@ -98,11 +98,14 @@
   overflow: hidden;
   font-family: var(--font-display);
   font-size: clamp(1.15rem, 1.85vw, 2rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.15;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #fffdf8;
+  background: linear-gradient(120deg, #ffffff 0%, #fbe7b4 52%, #e3b244 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .tv__brand span {
@@ -151,7 +154,10 @@
   line-height: 1;
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
-  color: #fffdf8;
+  background: linear-gradient(180deg, #ffffff 32%, #f6d88f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .tv__clock span {
@@ -202,8 +208,9 @@
   border: 1px solid rgba(248, 210, 117, 0.55);
   border-radius: clamp(16px, 1.6vw, 26px);
   background:
-    radial-gradient(560px 280px at 100% 0%, rgba(217, 154, 22, 0.14), transparent 64%),
-    linear-gradient(135deg, #ffffff 0%, #f8fafe 55%, #edf2fb 100%);
+    radial-gradient(520px 260px at 100% 0%, rgba(217, 154, 22, 0.22), transparent 62%),
+    radial-gradient(460px 240px at 0% 100%, rgba(248, 210, 117, 0.24), transparent 66%),
+    linear-gradient(135deg, #ffffff 0%, #fffbf2 46%, #f7ecd4 100%);
   box-shadow: 0 26px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 #ffffff;
   color: #071f4f;
 }
@@ -228,9 +235,9 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.28rem 0.62rem;
-  border: 1px solid rgba(184, 127, 18, 0.35);
+  border: 1px solid rgba(184, 127, 18, 0.38);
   border-radius: 999px;
-  background: rgba(217, 154, 22, 0.15);
+  background: linear-gradient(135deg, rgba(248, 210, 117, 0.5), rgba(217, 154, 22, 0.18));
   font-size: clamp(0.5rem, 0.64vw, 0.78rem);
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -250,7 +257,10 @@
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.015em;
-  color: #061a45;
+  background: linear-gradient(120deg, #061a45 0%, #123a86 60%, #8f5f08 135%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .tv-next__copy p {
@@ -270,11 +280,11 @@
 .tv-next__count div {
   min-width: clamp(56px, 5.2vw, 104px);
   padding: clamp(0.35rem, 0.9vh, 0.7rem) clamp(0.4rem, 0.8vw, 0.9rem);
-  border: 1px solid rgba(12, 44, 102, 0.12);
+  border: 1px solid rgba(190, 136, 32, 0.32);
   border-radius: clamp(10px, 1vw, 16px);
-  background: linear-gradient(180deg, #ffffff, #f1f5fd);
+  background: linear-gradient(180deg, #ffffff 0%, #fdf6e6 60%, #f7ead0 100%);
   text-align: center;
-  box-shadow: 0 12px 26px rgba(6, 23, 71, 0.12), inset 0 1px 0 #ffffff;
+  box-shadow: 0 12px 26px rgba(120, 84, 15, 0.14), inset 0 1px 0 #ffffff;
 }
 
 .tv-next__count strong {
@@ -304,7 +314,10 @@
   font-size: clamp(1.3rem, 2.5vw, 2.9rem);
   font-weight: 700;
   line-height: 1;
-  color: var(--gold-500);
+  background: linear-gradient(180deg, var(--gold-400), var(--gold-600));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .tv-next__time {
@@ -337,13 +350,14 @@
   display: inline-block;
   margin-top: 0.3rem;
   padding: 0.16rem 0.55rem;
-  border: 1px solid rgba(184, 127, 18, 0.3);
+  border: 1px solid rgba(160, 108, 12, 0.35);
   border-radius: 999px;
-  background: rgba(217, 154, 22, 0.16);
+  background: linear-gradient(135deg, #fbe7b4 0%, #e8b33f 55%, #c68a17 100%);
   font-size: clamp(0.52rem, 0.64vw, 0.74rem);
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #8a5a0b;
+  box-shadow: 0 4px 12px rgba(180, 126, 18, 0.28);
+  color: #3f2a06;
 }
 
 .tv-prayers {
@@ -392,9 +406,9 @@
 }
 
 .tv-prayer.is-next {
-  border-color: transparent;
-  background: linear-gradient(140deg, #fbe0a2, var(--gold-300) 42%, var(--gold-500));
-  box-shadow: 0 12px 28px rgba(217, 154, 22, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border-color: rgba(255, 240, 204, 0.55);
+  background: linear-gradient(135deg, #fbe6b0 0%, #f2c65e 48%, #d39514 100%);
+  box-shadow: 0 12px 30px rgba(217, 154, 22, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .tv-prayer.is-next svg,
@@ -576,9 +590,9 @@
   min-height: 0;
   overflow: hidden;
   padding: clamp(0.7rem, 1.5vh, 1.2rem) clamp(0.8rem, 1.2vw, 1.25rem);
-  border: 1px solid rgba(248, 210, 117, 0.2);
+  border: 1px solid rgba(248, 210, 117, 0.22);
   border-radius: clamp(12px, 1.2vw, 20px);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.032));
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(217, 154, 22, 0.07) 100%);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(12px);
 }
@@ -743,8 +757,11 @@
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
-  color: #fffdf8;
-  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+  background: linear-gradient(120deg, #ffffff 0%, #fbe7b4 56%, #e2b044 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.34));
 }
 
 .tv-finance__stats {
@@ -757,9 +774,9 @@
 .tv-finance__stats div {
   min-width: 0;
   padding: 0.5rem 0.65rem;
-  border: 1px solid rgba(248, 210, 117, 0.13);
+  border: 1px solid rgba(248, 210, 117, 0.22);
   border-radius: 11px;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.1));
+  background: linear-gradient(150deg, rgba(248, 210, 117, 0.12), rgba(0, 0, 0, 0.18) 62%);
 }
 
 .tv-finance__stats span {
