@@ -687,11 +687,12 @@
 
 .tv-finance__balance {
   margin: 0.15rem 0 0.65rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.7vw, 3.25rem);
+  font-family: var(--font-tv-numeric);
+  font-size: clamp(1.45rem, 2.6vw, 3.1rem);
   font-weight: 700;
   line-height: 1.12;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
   color: #fffdf8;
   text-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
@@ -729,9 +730,12 @@
 
 .tv-finance__stats strong {
   display: block;
-  margin-top: 0.1rem;
-  font-size: clamp(0.78rem, 1vw, 1.2rem);
-  font-weight: 700;
+  margin-top: 0.15rem;
+  font-family: var(--font-tv-numeric);
+  font-size: clamp(0.8rem, 1.02vw, 1.24rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: #fffdf8;
 }
