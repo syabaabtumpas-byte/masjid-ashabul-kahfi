@@ -108,7 +108,7 @@ export default function TvDisplay() {
       </header>
 
       <main className="tv__body">
-        <section className="tv__left">
+        <section className={cn('tv__left', hasMedia && 'tv__left--media')}>
           <div className="tv-next">
             <GeometricPattern className="tv-next__pattern" />
             <div className="tv-next__copy">
