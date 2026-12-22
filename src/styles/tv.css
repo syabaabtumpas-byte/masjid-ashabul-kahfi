@@ -14,15 +14,17 @@
   padding: clamp(0.9rem, 2.2vh, 2rem) clamp(1rem, 2.6vw, 3.25rem) 0;
   overflow: hidden;
   background:
-    radial-gradient(1200px 700px at 82% -10%, rgba(217, 154, 22, 0.22), transparent 60%),
-    linear-gradient(140deg, var(--green-950) 0%, #04123a 38%, var(--green-900) 74%, var(--green-800) 100%);
+    radial-gradient(1100px 620px at 88% -18%, rgba(217, 154, 22, 0.2), transparent 62%),
+    radial-gradient(820px 640px at -6% 108%, rgba(45, 104, 226, 0.26), transparent 66%),
+    linear-gradient(135deg, #04102c 0%, #061a45 38%, #05163a 70%, #040e26 100%);
   color: #fdf9f0;
 }
 
 .tv__pattern {
   z-index: -2;
   color: var(--gold-300);
-  opacity: 0.04;
+  opacity: 0.01;
+  filter: blur(1px);
 }
 
 .tv__glow {
@@ -46,8 +48,18 @@
   grid-template-columns: 1.1fr 1fr 0.8fr;
   align-items: center;
   gap: 1.5rem;
+  position: relative;
   padding-bottom: clamp(0.65rem, 1.5vh, 1.2rem);
-  border-bottom: 1px solid rgba(248, 210, 117, 0.22);
+}
+
+.tv__header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(248, 210, 117, 0.48) 22%, rgba(248, 210, 117, 0.48) 78%, transparent);
 }
 
 .tv__brand {
@@ -172,7 +184,7 @@
 }
 
 .tv__left--media {
-  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1.04fr) auto minmax(0, 0.96fr);
 }
 
 .tv-next {
@@ -183,15 +195,18 @@
   align-items: center;
   gap: clamp(0.8rem, 1.6vw, 1.6rem);
   padding: clamp(1rem, 2.1vh, 1.8rem) clamp(1.1rem, 2vw, 2rem);
-  border: 1px solid rgba(248, 210, 117, 0.28);
+  border: 1px solid rgba(248, 210, 117, 0.34);
   border-radius: clamp(16px, 1.6vw, 26px);
-  background: linear-gradient(120deg, var(--green-800), var(--green-950));
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  background:
+    radial-gradient(560px 280px at 100% 0%, rgba(248, 210, 117, 0.14), transparent 66%),
+    linear-gradient(120deg, #0b2a61 0%, #071d4b 45%, #051638 100%);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .tv-next__pattern {
   color: var(--gold-300);
-  opacity: 0.065;
+  opacity: 0.014;
+  filter: blur(1px);
 }
 
 .tv-next > *:not(.tv-next__pattern) {
@@ -207,6 +222,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  padding: 0.28rem 0.62rem;
+  border: 1px solid rgba(248, 210, 117, 0.24);
+  border-radius: 999px;
+  background: rgba(217, 154, 22, 0.12);
   font-size: clamp(0.54rem, 0.68vw, 0.78rem);
   font-weight: 700;
   letter-spacing: 0.15em;
@@ -239,10 +258,11 @@
 .tv-next__count div {
   min-width: clamp(56px, 5.2vw, 104px);
   padding: clamp(0.35rem, 0.9vh, 0.7rem) clamp(0.4rem, 0.8vw, 0.9rem);
-  border: 1px solid rgba(248, 210, 117, 0.25);
+  border: 1px solid rgba(248, 210, 117, 0.28);
   border-radius: clamp(10px, 1vw, 16px);
-  background: rgba(255, 255, 255, 0.075);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045));
   text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 20px rgba(0, 0, 0, 0.18);
   backdrop-filter: blur(6px);
 }
 
@@ -327,9 +347,10 @@
   gap: 0.1rem;
   min-width: 0;
   padding: clamp(0.4rem, 0.9vh, 0.7rem) 0.3rem;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: clamp(10px, 1vw, 16px);
-  background: rgba(255, 255, 255, 0.055);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   color: rgba(255, 255, 255, 0.65);
 }
 
@@ -358,8 +379,8 @@
 
 .tv-prayer.is-next {
   border-color: transparent;
-  background: linear-gradient(140deg, var(--gold-300), var(--gold-500));
-  box-shadow: 0 8px 22px rgba(217, 154, 22, 0.25);
+  background: linear-gradient(140deg, #fbe0a2, var(--gold-300) 42%, var(--gold-500));
+  box-shadow: 0 12px 28px rgba(217, 154, 22, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .tv-prayer.is-next svg,
@@ -369,8 +390,8 @@
 }
 
 .tv-prayer.is-current {
-  border-color: rgba(248, 210, 117, 0.3);
-  background: rgba(217, 154, 22, 0.13);
+  border-color: rgba(248, 210, 117, 0.38);
+  background: linear-gradient(180deg, rgba(217, 154, 22, 0.22), rgba(217, 154, 22, 0.09));
 }
 
 /* ---------- Kartu bawah & kanan ---------- */
@@ -423,9 +444,25 @@
   flex-direction: column;
   gap: clamp(0.2rem, 0.4vh, 0.35rem);
   flex: none;
-  width: clamp(76px, 9vw, 150px);
+  width: clamp(68px, 7.2vw, 122px);
   min-height: 0;
   margin: 0;
+}
+
+.tv-kajian--poster .tv-jumat__row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
+
+.tv-kajian--poster .tv-jumat__row strong {
+  font-size: clamp(0.92rem, 1.26vw, 1.6rem);
+}
+
+.tv-kajian__poster .tv-media__frame {
+  border-color: rgba(248, 210, 117, 0.34);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
 }
 
 .tv-kajian__poster figcaption {
@@ -466,6 +503,7 @@
 .tv-media__frame--qris {
   padding: clamp(3px, 0.35vw, 6px);
   background: #fff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26), 0 0 0 1px rgba(248, 210, 117, 0.25);
 }
 
 .tv-qris__caption {
@@ -473,9 +511,9 @@
   margin-top: clamp(0.2rem, 0.45vh, 0.4rem);
   font-size: clamp(0.52rem, 0.64vw, 0.74rem);
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.06em;
   text-align: center;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(248, 210, 117, 0.82);
 }
 
 .tv-media__caption-text {
@@ -486,16 +524,29 @@
 }
 
 .tv-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
   padding: clamp(0.7rem, 1.5vh, 1.2rem) clamp(0.8rem, 1.2vw, 1.25rem);
-  border: 1px solid rgba(248, 210, 117, 0.17);
+  border: 1px solid rgba(248, 210, 117, 0.2);
   border-radius: clamp(12px, 1.2vw, 20px);
-  background: rgba(255, 255, 255, 0.055);
-  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.032));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.tv-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(248, 210, 117, 0.36), transparent);
+  pointer-events: none;
 }
 
 .tv-bottom .tv-card {
@@ -635,14 +686,15 @@
 }
 
 .tv-finance__balance {
-  margin: 0.15rem 0 0.55rem;
+  margin: 0.15rem 0 0.65rem;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.4vw, 2.9rem);
+  font-size: clamp(1.5rem, 2.7vw, 3.25rem);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
   color: #fffdf8;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
 }
 
 .tv-finance__stats {
@@ -654,10 +706,10 @@
 
 .tv-finance__stats div {
   min-width: 0;
-  padding: 0.45rem 0.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.16);
+  padding: 0.5rem 0.65rem;
+  border: 1px solid rgba(248, 210, 117, 0.13);
+  border-radius: 11px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.1));
 }
 
 .tv-finance__stats span {
@@ -685,12 +737,16 @@
 }
 
 .tv-finance .fin-chart {
+  flex: 1;
   gap: 0.35rem;
+  min-height: 0;
   margin-top: auto;
 }
 
 .tv-finance .fin-chart__plot {
-  height: clamp(64px, 13vh, 150px);
+  flex: 1;
+  height: auto;
+  min-height: clamp(72px, 12vh, 140px);
   gap: 0.4rem;
 }
 
@@ -741,8 +797,10 @@
 
 .tv-news li {
   min-height: 0;
-  padding-left: 0.65rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.7rem;
   border-left: 2px solid var(--gold-500);
+  border-radius: 0 8px 8px 0;
+  background: linear-gradient(90deg, rgba(217, 154, 22, 0.1), transparent 72%);
 }
 
 .tv-news li > div {
@@ -804,8 +862,9 @@
   height: clamp(34px, 4.6vh, 48px);
   margin: clamp(0.55rem, 1.2vh, 1rem) calc(-1 * clamp(1rem, 2.6vw, 3.25rem)) 0;
   padding: 0 clamp(0.8rem, 1.5vw, 1.4rem);
-  border-top: 1px solid rgba(248, 210, 117, 0.28);
-  background: rgba(0, 0, 0, 0.32);
+  border-top: 1px solid rgba(248, 210, 117, 0.34);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.26));
+  box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.22);
 }
 
 .tv__ticker-label {

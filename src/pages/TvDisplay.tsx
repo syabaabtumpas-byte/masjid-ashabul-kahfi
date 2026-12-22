@@ -79,7 +79,7 @@ export default function TvDisplay() {
   const upcomingTaalim = getUpcomingTaalim(taalim, now);
   const nextTaalim = upcomingTaalim[0];
   const posterOccurrence = upcomingTaalim.find((occ) => Boolean(occ.item.posterUrl)) || null;
-  const news = sortAnnouncements(announcements).slice(0, 2);
+  const news = sortAnnouncements(announcements).slice(0, 3);
   const clock = formatDateID(now, { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: tz });
   const runningText = settings.runningText || `Selamat datang di ${settings.mosqueName}`;
   const featuredTaalim = posterOccurrence || nextTaalim;
