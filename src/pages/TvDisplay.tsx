@@ -88,7 +88,6 @@ export default function TvDisplay() {
   const qrisUrl = settings.qrisImageUrl ? assetUrl(settings.qrisImageUrl) : '';
   const hasPoster = Boolean(posterUrl);
   const hasQris = Boolean(qrisUrl);
-  const hasMedia = hasPoster || hasQris;
 
   return (
     <div className="tv">
@@ -114,7 +113,7 @@ export default function TvDisplay() {
       </header>
 
       <main className="tv__body">
-        <section className={cn('tv__left', hasMedia && 'tv__left--media')}>
+        <section className={cn('tv__left', hasQris && 'tv__left--media')}>
           <div className="tv-next">
             <GeometricPattern className="tv-next__pattern" />
             <div className="tv-next__copy">
@@ -153,7 +152,7 @@ export default function TvDisplay() {
             })}
           </div>
 
-          <div className={cn('tv-bottom', hasMedia && 'tv-bottom--media', hasPoster && 'tv-bottom--poster', hasQris && 'tv-bottom--qris')}>
+          <div className={cn('tv-bottom', hasQris && 'tv-bottom--qris')}>
             <article className="tv-card tv-card--jumat">
               <span className="tv-card__label"><UserRound size={15} /> KHUTBAH JUMAT MENDATANG</span>
               {nextKhutbah ? (
@@ -173,35 +172,24 @@ export default function TvDisplay() {
               )}
             </article>
 
-            <article className={cn('tv-card', hasPoster && 'tv-kajian--poster')}>
-              <span className="tv-card__label"><BookOpen size={15} /> KAJIAN TERDEKAT</span>
-              <div className="tv-kajian">
-                <div className="tv-kajian__body">
-                  {featuredTaalim ? (
-                    <>
-                      <div className="tv-jumat__row">
-                        <strong>{featuredTaalim.item.title}</strong>
-                        <span>{taalimDayLabel(featuredTaalim, now)} • {featuredTaalim.item.startTime} {tzLabel}</span>
+            <article className="tv-card tv-news">
+              <span className="tv-card__label"><Megaphone size={15} /> KABAR MASJID</span>
+              {news.length > 0 ? (
+                <ul>
+                  {news.map((item) => (
+                    <li key={item.id}>
+                      <div>
+                        <span className="tv-news__cat">{item.category || 'Informasi'}</span>
+                        {item.important && <span className="tv-news__important">PENTING</span>}
+                        <small>{formatDateShort(item.date)}</small>
                       </div>
-                      <p>{featuredTaalim.item.topic || featuredTaalim.item.description}</p>
-                      <small><UserRound size={12} /> {featuredTaalim.item.ustadz} &nbsp;•&nbsp; <MapPin size={12} /> {featuredTaalim.item.location}</small>
-                    </>
-                  ) : (
-                    <p>Belum ada jadwal kajian rutin.</p>
-                  )}
-                </div>
-                {posterUrl && (
-                  <figure className="tv-kajian__poster">
-                    <div className="tv-media__frame">
-                      <img src={posterUrl} alt={`Pamflet kajian ${featuredTaalim?.item.title || settings.mosqueName}`} />
-                    </div>
-                    <figcaption title="Pamflet kajian">
-                      <ImageIcon size={12} />
-                      <span className="tv-media__caption-text">Pamflet kajian</span>
-                    </figcaption>
-                  </figure>
-                )}
-              </div>
+                      <strong>{item.title}</strong>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>Belum ada kabar terbaru dari pengurus masjid.</p>
+              )}
             </article>
 
             {hasQris && (
@@ -216,7 +204,7 @@ export default function TvDisplay() {
           </div>
         </section>
 
-        <aside className="tv__right">
+        <aside className={cn('tv__right', hasPoster && 'tv__right--poster')}>
           <article className="tv-card tv-finance">
             <div className="tv-card__label tv-card__label--between">
               <span><Wallet size={15} /> KAS MASJID</span>
@@ -236,24 +224,35 @@ export default function TvDisplay() {
             <FinanceChart monthly={finance.monthly} compact />
           </article>
 
-          <article className="tv-card tv-news">
-            <span className="tv-card__label"><Megaphone size={15} /> KABAR MASJID</span>
-            {news.length > 0 ? (
-              <ul>
-                {news.map((item) => (
-                  <li key={item.id}>
-                    <div>
-                      <span className="tv-news__cat">{item.category || 'Informasi'}</span>
-                      {item.important && <span className="tv-news__important">PENTING</span>}
-                      <small>{formatDateShort(item.date)}</small>
+          <article className={cn('tv-card', hasPoster && 'tv-kajian--poster')}>
+            <span className="tv-card__label"><BookOpen size={15} /> KAJIAN TERDEKAT</span>
+            <div className="tv-kajian">
+              <div className="tv-kajian__body">
+                {featuredTaalim ? (
+                  <>
+                    <div className="tv-jumat__row">
+                      <strong>{featuredTaalim.item.title}</strong>
+                      <span>{taalimDayLabel(featuredTaalim, now)} • {featuredTaalim.item.startTime} {tzLabel}</span>
                     </div>
-                    <strong>{item.title}</strong>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>Belum ada kabar terbaru dari pengurus masjid.</p>
-            )}
+                    <p>{featuredTaalim.item.topic || featuredTaalim.item.description}</p>
+                    <small><UserRound size={12} /> {featuredTaalim.item.ustadz} &nbsp;•&nbsp; <MapPin size={12} /> {featuredTaalim.item.location}</small>
+                  </>
+                ) : (
+                  <p>Belum ada jadwal kajian rutin.</p>
+                )}
+              </div>
+              {posterUrl && (
+                <figure className="tv-kajian__poster">
+                  <div className="tv-media__frame">
+                    <img src={posterUrl} alt={`Pamflet kajian ${featuredTaalim?.item.title || settings.mosqueName}`} />
+                  </div>
+                  <figcaption title="Pamflet kajian">
+                    <ImageIcon size={12} />
+                    <span className="tv-media__caption-text">Pamflet kajian</span>
+                  </figcaption>
+                </figure>
+              )}
+            </div>
           </article>
         </aside>
       </main>
