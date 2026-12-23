@@ -131,6 +131,10 @@
 
 /* ---------- Jadwal sholat ---------- */
 
+.prayer-mobile {
+  display: none;
+}
+
 .prayer-now-card {
   position: relative;
   overflow: hidden;
@@ -1608,6 +1612,157 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 1.25rem;
+  }
+
+  .prayer-page .page-hero,
+  .prayer-page .prayer-top-section {
+    display: none;
+  }
+
+  .prayer-mobile {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    padding: 1.9rem 1.15rem 0;
+    background:
+      radial-gradient(420px 240px at 88% 6%, rgba(248, 210, 117, 0.18), transparent 68%),
+      linear-gradient(160deg, var(--green-700), var(--green-950) 82%);
+    color: #fff;
+  }
+
+  .prayer-mobile__pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #fff;
+  }
+
+  .prayer-mobile__city {
+    margin: 0.85rem 0 0.5rem;
+    font-family: var(--font-body);
+    font-size: clamp(2rem, 9vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: #fffdf8;
+  }
+
+  .prayer-mobile__meta {
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .prayer-mobile__count {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin-top: 1.15rem;
+    padding: 0.72rem 1.15rem;
+    border-radius: 18px;
+    background: rgba(6, 23, 71, 0.38);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .prayer-mobile__count span {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .prayer-mobile__count strong {
+    font-size: clamp(1.65rem, 8vw, 2rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--gold-300);
+  }
+
+  .prayer-mobile__sheet {
+    position: relative;
+    margin: 1.7rem -1.15rem 0;
+    padding: 0 1.15rem 1.5rem;
+    background: linear-gradient(180deg, transparent 0 66px, var(--cream-50) 66px);
+  }
+
+  .prayer-mobile__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .prayer-mobile__tile {
+    min-width: 0;
+    padding: 1.15rem 0.4rem 1rem;
+    border-radius: 22px;
+    background: #fffdf9;
+    box-shadow: 0 10px 24px rgba(6, 23, 71, 0.1);
+    text-align: center;
+  }
+
+  .prayer-mobile__tile span {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .prayer-mobile__tile strong {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: clamp(1.5rem, 6.6vw, 1.85rem);
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    color: var(--green-700);
+  }
+
+  .prayer-mobile__tile.is-active {
+    background: linear-gradient(155deg, var(--green-600), var(--green-800));
+    box-shadow: 0 14px 28px rgba(6, 23, 71, 0.24);
+  }
+
+  .prayer-mobile__tile.is-active span {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .prayer-mobile__tile.is-active strong {
+    color: #fff;
+  }
+
+  .prayer-mobile__info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.95rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fffdf9;
+    font-size: 0.74rem;
+    text-align: center;
+    color: var(--ink-soft);
+  }
+
+  .prayer-mobile__info svg {
+    flex: none;
+    color: var(--gold-600);
+  }
+
+  .prayer-mobile__info strong {
+    color: var(--green-800);
   }
 
   .prayer-page-grid {

@@ -29,6 +29,12 @@ export default function PrayerSchedule() {
   const hijri = hijriDate(now, tz, settings.hijriOffsetDays || 0);
   const nextKhutbah = getUpcomingKhutbah(khutbah, now)[0];
   const khutbahBadge = nextKhutbah ? datePartsForBadge(nextKhutbah.date) : null;
+  const activeKey = data.current?.name || 'isya';
+  const mobileTiles = [
+    ...data.today.slice(0, 1).map((item) => ({ key: item.name, label: item.label, time: item.time })),
+    { key: 'duha', label: 'Duha', time: syuruq },
+    ...data.today.slice(1).map((item) => ({ key: item.name, label: item.label, time: item.time })),
+  ];
 
   const week = Array.from({ length: 7 }, (_, i) => {
     const p = addDaysToParts(todayParts, i);
@@ -43,7 +49,35 @@ export default function PrayerSchedule() {
   });
 
   return (
-    <>
+    <div className="prayer-page">
+      <section className="prayer-mobile" aria-label="Jadwal Waktu Salat">
+        <div className="prayer-mobile__head">
+          <span className="prayer-mobile__pill">Jadwal Waktu Salat</span>
+          <h1 className="prayer-mobile__city">{settings.city}</h1>
+          <p className="prayer-mobile__meta">
+            {formatDateID(now, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: tz })} M
+            {hijri && <> • {hijri}</>} • {settings.province}
+          </p>
+          <div className="prayer-mobile__count">
+            <span>Menuju {data.next.label}</span>
+            <strong>{countdown.hours}:{countdown.minutes}:{countdown.seconds}</strong>
+          </div>
+        </div>
+        <div className="prayer-mobile__sheet">
+          <div className="prayer-mobile__grid">
+            {mobileTiles.map((item) => (
+              <div key={item.key} className={cn('prayer-mobile__tile', item.key === activeKey && 'is-active')}>
+                <span>{item.label}</span>
+                <strong>{item.time}</strong>
+              </div>
+            ))}
+          </div>
+          <div className="prayer-mobile__info">
+            <Sun size={15} /> Syuruq (terbit matahari): <strong>{syuruq} {tzLabel}</strong>
+          </div>
+        </div>
+      </section>
+
       <PageHero
         eyebrow="Jadwal Sholat"
         title={<>Waktu Ibadah, <em>Tenang Jiwa</em></>}
@@ -54,7 +88,7 @@ export default function PrayerSchedule() {
         {hijri && <span className="hero-chip hero-chip--gold">{hijri}</span>}
       </PageHero>
 
-      <section className="section section--tight">
+      <section className="section section--tight prayer-top-section">
         <div className="container">
           <div className="prayer-now-card">
             <div className="prayer-now-card__copy">
@@ -189,6 +223,6 @@ export default function PrayerSchedule() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
