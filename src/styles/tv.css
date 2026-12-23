@@ -23,8 +23,8 @@
 .tv__pattern {
   z-index: -2;
   color: var(--gold-300);
-  opacity: 0.01;
-  filter: blur(1px);
+  opacity: 0.04;
+  filter: blur(0.5px);
 }
 
 .tv__glow {
